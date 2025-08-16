@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stipendium Hungaricum Application</title>
+    <style>
+      /* Global Styles */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #333;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        text-align: center;
+      }
+
+      header {
+        margin-bottom: 20px;
+      }
+
+      header img {
+        width: 150px;
+        height: auto;
+      }
+
+      h1 {
+        font-size: 24px;
+        color: #1a73e8;
+        margin: 10px 0;
+      }
+
+      p {
+        font-size: 16px;
+        color: #555;
+        margin: 10px 0;
+      }
+
+      button {
+        background-color: #1a73e8;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #155ab6;
+      }
+
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #1a73e8;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        margin: 20px auto;
+        animation: spin 1s linear infinite;
+        display: none;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .message {
+        font-size: 18px;
+        color: #333;
+        display: none;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img
+          src="data:image/jpeg;base64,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"
+          alt="Stipendium Hungaricum Logo"
+        />
+      </header>
+      <h1>Submit Application <br>for <br>Stipendium Hungaricum Scholarship</h1>
+      <p>BSc in Aeronautical Engineering</p>
+      <button id="submitBtn">Submit Application</button>
+      <div class="loader" id="loader"></div>
+      <div class="message" id="message">
+        “One day, we will fulfill your dream”
+      </div>
+    </div>
+
+    <script>
+      const submitBtn = document.getElementById("submitBtn");
+      const loader = document.getElementById("loader");
+      const message = document.getElementById("message");
+
+      submitBtn.addEventListener("click", () => {
+        submitBtn.style.display = "none";
+        loader.style.display = "block";
+
+        setTimeout(() => {
+          loader.style.display = "none";
+          message.style.display = "block";
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>
